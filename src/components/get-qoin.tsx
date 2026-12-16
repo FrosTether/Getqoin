@@ -58,7 +58,7 @@ export function GetQoin() {
       </p>
 
       <h1 className="display mt-10 mb-4 text-[clamp(2.2rem,9vw,3.75rem)]">Get Finux Qoin</h1>
-      <section className="my-6 rounded-xl border border-rule p-4"><h2 className="text-lg font-semibold">One currency, two visibility modes</h2><p>Planned native QOIN: private by default, optional public payments, a 27,670,116.110564327422 QOIN lifetime cap, and independently verifiable audio receipts. Listening will be optional.</p><p><strong>Development only.</strong> The current download is legacy public QNR, not the new native chain. Migration and private payments are not live. Never enter recovery words on a website.</p><a href="https://github.com/FrosTether/qoin/pull/2">Protocol development</a></section>
+      <section className="my-6 rounded-xl border border-rule p-4"><h2 className="text-lg font-semibold">One currency, two visibility modes</h2><p>Planned native QOIN: private by default, optional public payments, a 27,670,116.110564327422 QOIN lifetime cap, and independently verifiable audio receipts. Listening will be optional.</p><p><strong>Development only.</strong> The current download is legacy public QNR, not the new native chain. The fresh chain starts from zero issuance, without legacy balance migration. Qoiner, Graysons Wallet and Qoin Explorer are the planned app suite; native mining and private payments are not live. Never enter recovery words on a website.</p><a href="https://github.com/FrosTether/qoin/pull/2">Protocol development</a></section>
       <p className="mb-8 max-w-[34em] text-[clamp(1.0625rem,2.4vw,1.25rem)]">
         Android wallet, node, and miner for Qoin on Frostchain, part of finux. One install is three apps.
         The build on GitHub is the reference.
