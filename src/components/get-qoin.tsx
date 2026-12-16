@@ -3,10 +3,9 @@ import { SiteFrame } from "@/components/site-frame";
 
 const REPO = "https://github.com/FrosTether/Graysons-Wallet";
 const APK =
-  "https://github.com/FrosTether/Graysons-Wallet/raw/main/releases/GraysonsWallet-0.3.0-poc.apk";
+  "https://github.com/FrosTether/Graysons-Wallet/releases/latest/download/GraysonsVault.apk";
 const APK_PAGE =
-  "https://github.com/FrosTether/Graysons-Wallet/blob/main/releases/GraysonsWallet-0.3.0-poc.apk";
-const SHA = "5594c078584f0e2a0edc6037b7f87f4044a89cd085eedae850cdfb436ca0694f";
+  "https://github.com/FrosTether/Graysons-Wallet/releases/latest";
 
 const APPS = [
   {
@@ -15,27 +14,27 @@ const APPS = [
   },
   {
     name: "Frostoise",
-    text: "The tone-gated miner. It only hashes while the phone hears 7.83 Hz.",
+    text: "The tone-gated miner. Legacy tone-gated miner; supported tones depend on the installed release.",
   },
   {
     name: "MyFrost",
-    text: "Send and receive QOIN by @name. Transfers are public.",
+    text: "Send and receive legacy QNR by @name. Transfers are public.",
   },
 ];
 
 const SPEC: [string, string][] = [
-  ["Coin", "QOIN, 11 decimal places"],
+  ["Coin", "Legacy QNR, 11 decimal places"],
   ["Block time", "5 minutes, LWMA difficulty over 60 blocks"],
   ["Proof of work", "double SHA-256"],
-  ["Block 1", "13,370.08241991 QOIN premine to jacobfrost.frostchain"],
-  ["Block reward", "(2⁶⁴ − coins mined so far) ÷ 2²⁰ × 1.5, about 263.86 QOIN at launch"],
+  ["Block 1", "Mined at normal reward in the v0.5 legacy chain"],
+  ["Block reward", "Legacy v0.5: 13.37 QNR initially, annual decay, uncapped tail"],
   ["Unlock", "Mined coins unlock after 12 blocks"],
-  ["Minimum fee", "0.0001 QOIN"],
+  ["Minimum fee", "0.0001 QNR"],
   ["Signatures", "LMS_SHA256_M32_H10 with LMOTS_SHA256_N32_W4 (RFC 8554), 1,024 per key, automatic rotation"],
   ["Accounts", "Public, with optional .frostchain names"],
   ["Resonance proof", "7.50–8.20 Hz, peak ≥ 10× noise, 4–60 s window, ≥ 200 samples at ≥ 16 Hz, at most 15 minutes old"],
   ["P2P", "HTTP on TCP 7830, LAN discovery on UDP 7830"],
-  ["Genesis", "3 October 2026, 13:37 Eastern"],
+  ["Genesis", "8 October 2026, 13:37 Eastern (legacy v0.5)"],
 ];
 
 const WAVE_PATH = (() => {
@@ -54,11 +53,12 @@ export function GetQoin() {
   return (
     <SiteFrame>
       <p className="mt-8 rounded-[10px] border border-rule border-l-4 border-l-lamp bg-card px-3.5 py-3 text-[0.9375rem]">
-        <strong>Proof of concept (v0.3.0).</strong> Graysons Wallet is software for a toy chain. QOIN has no
+        <strong>Legacy Frostchain proof of concept.</strong> Graysons Wallet is software for a toy chain. QNR has no
         guaranteed value. This page does not sell a token. Expect bugs and breaking changes.
       </p>
 
-      <h1 className="display mt-10 mb-4 text-[clamp(2.2rem,9vw,3.75rem)]">Get Qoin</h1>
+      <h1 className="display mt-10 mb-4 text-[clamp(2.2rem,9vw,3.75rem)]">Get Finux Qoin</h1>
+      <section className="my-6 rounded-xl border border-rule p-4"><h2 className="text-lg font-semibold">One currency, two visibility modes</h2><p>Planned native QOIN: private by default, optional public payments, a 27,670,116.110564327422 QOIN lifetime cap, and independently verifiable audio receipts. Listening will be optional.</p><p><strong>Development only.</strong> The current download is legacy public QNR, not the new native chain. Migration and private payments are not live. Never enter recovery words on a website.</p><a href="https://github.com/FrosTether/qoin/pull/2">Protocol development</a></section>
       <p className="mb-8 max-w-[34em] text-[clamp(1.0625rem,2.4vw,1.25rem)]">
         Android wallet, node, and miner for Qoin on Frostchain, part of finux. One install is three apps.
         The build on GitHub is the reference.
@@ -80,12 +80,12 @@ export function GetQoin() {
           </h2>
           <p className="m-0 inline-flex items-center gap-2 text-sm text-panel-soft">
             <span className="size-2 rounded-full bg-lamp shadow-[0_0_8px_rgba(255,178,56,0.7)]" aria-hidden="true" />
-            v0.3.0 · Android 8.0 or newer
+            Latest legacy release · Android 8.0 or newer
           </p>
         </div>
         <p className="m-0 text-[0.95rem] text-panel-soft">
           Not on the Play Store. Your phone will ask you to allow installs from the browser. The file is{" "}
-          <span className="mono-tight text-lamp">GraysonsWallet-0.3.0-poc.apk</span> in the repository. Check the
+          <span className="mono-tight text-lamp">GraysonsVault.apk</span> on the release page. Check the
           hash after it lands.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -101,15 +101,15 @@ export function GetQoin() {
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-panel-line px-4 py-2.5 text-base font-semibold text-panel-ink no-underline hover:text-lamp"
           >
-            View the file on GitHub
+            Release notes and checksums
           </a>
         </div>
-        <HashLine />
+        <p className="mt-4 text-sm text-panel-soft">Verify the version-specific checksum on the official release page before installing.</p>
       </section>
 
       <h2 className="section">Tone mining</h2>
       <p className="text-soft">
-        Frostoise mines only while it is locked on a 7.83 Hz signal, the Schumann resonance. You do not need
+        Legacy Frostoise supports tone-gated mining; 7.83 Hz is one available tone. You do not need
         special hardware. The microphone path needs the tone to pulse at least 5% deep.
       </p>
       <ol className="m-0 grid list-decimal gap-2 pl-5">
@@ -130,7 +130,7 @@ export function GetQoin() {
       </p>
 
       <h2 className="section">Chain parameters</h2>
-      <p className="text-soft">As built in v0.3.0. The emission curve follows CryptoNote and Wownero. Signatures and accounts do not.</p>
+      <p className="text-soft">Legacy QNR parameters as described in the wallet repository; not native QOIN parameters.</p>
       <dl className="m-0">
         {SPEC.map(([term, detail]) => (
           <div key={term} className="grid gap-0.5 border-t border-rule py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-x-4 sm:items-baseline">
@@ -144,7 +144,7 @@ export function GetQoin() {
       <ul className="m-0 grid gap-2 pl-5">
         <li>No coin or token is offered for money, crypto, or donations. Donations elsewhere on finux are gifts and buy nothing.</li>
         <li>There are no ring signatures or stealth addresses, so transfers are public.</li>
-        <li>The app source is still being moved into the repository. Until then, the APK is the reference build.</li>
+        <li>App source and release instructions are available in the wallet repository.</li>
         <li>
           Related drafts, not this download: the{" "}
           <a href="https://finux.tech/qoin" target="_blank" rel="noopener noreferrer">
@@ -180,57 +180,6 @@ export function GetQoin() {
         .
       </p>
     </SiteFrame>
-  );
-}
-
-function HashLine() {
-  const hashRef = useRef<HTMLParagraphElement>(null);
-  const [state, setState] = useState<"idle" | "copied" | "selected">("idle");
-
-  async function copy() {
-    let copied = false;
-    try {
-      const write = navigator.clipboard.writeText(SHA);
-      copied = await Promise.race([
-        write.then(() => true).catch(() => false),
-        new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 400)),
-      ]);
-    } catch {
-      copied = false;
-    }
-    if (!copied) {
-      const node = hashRef.current;
-      if (node) {
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const sel = window.getSelection();
-        sel?.removeAllRanges();
-        sel?.addRange(range);
-      }
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-    }
-    setState(copied ? "copied" : "selected");
-    window.setTimeout(() => setState("idle"), 1800);
-  }
-
-  return (
-    <div className="mt-4 border-t border-panel-line pt-3">
-      <p className="m-0 mb-1 text-sm text-panel-soft">SHA-256</p>
-      <p ref={hashRef} className="mono-tight m-0 text-[0.72rem] leading-relaxed break-all text-lamp sm:text-[0.8125rem]">
-        {SHA}
-      </p>
-      <button
-        type="button"
-        onClick={copy}
-        className="mt-2 inline-flex min-h-11 items-center rounded-[10px] border border-panel-line bg-transparent px-3 text-sm font-semibold text-panel-ink hover:text-lamp"
-      >
-        {state === "copied" ? "Copied" : state === "selected" ? "Hash selected" : "Copy hash"}
-      </button>
-    </div>
   );
 }
 
